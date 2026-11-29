@@ -12,6 +12,11 @@ tags:
 
 {% from "components/callout.njk" import callout %}
 
+<figure>
+{% image 'a11y-map-00.jpg', 'A web application with an interactive map of New York City vehicle collisions and City Council Districts with a 9x9 grid and popover overlaid on top of the map. One of the grid cells near the center of the grid is focused. The popover has a heading of "select feature" with a sub-heading of "total: 5". It lists two selected City Council Districts and three selected vehicle collision reports. Other user interface elements overlaid on the map include zoom buttons, a search box, and a layers list with vehicle collision reports and City Council Districts.' %}
+  <figcaption>One of the early prototypes for making interactive web maps keyboard accessible with the ArcGIS JS SDK.</figcaption>
+</figure>
+
 ## Introduction
 
 Last year I was fortunate enough to assist with research for keyboard accessible maps at [Esri][Esri] (where I'm currently employed) through creating a set of web prototypes using the [ArcGIS JavaScript SDK][JS SDK] and [SvelteJS][Svelte]. In the past week the production version of this feature landed in the [5.2 release][5.2 release post] of the SDK. You may read more about the keyboard accessibility feature in a separate [Esri blog post][Navigate Maps Your Way: New Keyboard Accessibility Features].
