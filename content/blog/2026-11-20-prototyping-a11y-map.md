@@ -14,58 +14,92 @@ tags:
 
 <figure>
 {% image 'a11y-map-00.jpg', 'A web application with an interactive map of New York City vehicle collisions and City Council Districts with a 9x9 grid and popover overlaid on top of the map. One of the grid cells near the center of the grid is focused. The popover has a heading of "select feature" with a sub-heading of "total: 5". It lists two selected City Council Districts and three selected vehicle collision reports. Other user interface elements overlaid on the map include zoom buttons, a search box, and a layers list with vehicle collision reports and City Council Districts.' %}
-  <figcaption>One of the early prototypes for making interactive web maps keyboard accessible with the ArcGIS JS SDK.</figcaption>
+  <figcaption>One of the early prototypes I developed for making interactive web maps keyboard accessible with the ArcGIS JS SDK. © Esri.</figcaption>
 </figure>
 
 ## Introduction
 
-Last year I was fortunate enough to assist with research for keyboard accessible maps at [Esri][Esri] (where I'm currently employed) through creating a set of web prototypes using the [ArcGIS JavaScript SDK][JS SDK] and [SvelteJS][Svelte]. In the past week the production version of this feature landed in the [5.2 release][5.2 release post] of the SDK. You may read more about the keyboard accessibility feature in a separate [Esri blog post][Navigate Maps Your Way: New Keyboard Accessibility Features].
+Last year I was fortunate enough to assist with research for keyboard accessible maps at [Esri][Esri] (where I'm currently employed) through creating a set of web prototypes using the [ArcGIS JavaScript SDK][JS SDK] and [SvelteJS][Svelte]. In the past week the production version of this feature landed in the [5.2 release][5.2 release post] of the SDK. You may read more about the keyboard accessibility feature in a separate Esri blog post, [Navigate Maps Your Way: New Keyboard Accessibility Features][Navigate Maps Your Way: New Keyboard Accessibility Features].
 
-This post discuss the problem of keyboard accessibility in geographic maps, why it was important and difficult to solve, and how the prototypes I developed helped inform the final feature that was just released.
+This post discuss the problem of keyboard accessibility in geographic maps, why it was important to solve, and how the prototypes I developed helped inform the final productionized feature that was just released in the ArcGIS JS SDK.
+
+**Desclaimer**: the concepts and intellectual property described in this post are copyrighted by and belong to Environmental Systems Research Inc (Esri).
 
 ## Accessibility in Web Maps
 
-Interactive, geographic web maps as we think of them today were most likely not originally designed with people with disabilities in mind. Perhaps it stems from traditional cartographic design being a primarily visual medium (although braille maps do exist) and well, abelism.
+In my personal opinion, I believe it's fair to say that interactive, geographic web maps as we think of them today were most likely not originally designed with people with disabilities in mind. Perhaps it stems from traditional cartographic design being a primarily visual medium (although braille maps do exist) and abelism at worst or negligence at best.
 
-Web maps have primarily been usable by people who have the ability to use a mouse to interact with them and by those of us whom are sighted. Although it should be acknowledged that web maps may have so called "alt text" associated with them as an alternative to viewing them. Whether the alternative text provides an equivalent experience depends on the context of where and how the map is being used. More recently, attempts have been made to make web maps more accessible to a wider population, including those with disabilities.
+Web maps have primarily been usable by people who have the ability to use a mouse to interact with them and by those of us who are sighted. Although it's true that web maps may have so called "alt" or descriptive text associated with them as an alternative to viewing them, I believe that is a questionable equivalent experience given the rich capabilities of most web maps. Whether the said text provides an equivalent experience depends on the context of where and how the map is being used, how information dense it is, and whether it is receiving real time updates to its underlying data to name a few issues.
 
 For people who are unable to use a mouse or other pointer device, interacting with web maps is most likely not possible if that is the only way one may interact with them. **By including keyboard support for interactions such as navigation and querying what is on the map, we enable the map to be accessible to a wider audience.**
 
-There are plenty of other issues pertaining to the accessibility of web maps such as use of color alone to convey meaning, ensuring sufficient color contrast, and their compatibility with assistive technologies such as braille displays, screen reader, voice control, and screen magnification software. While addressing all of these accessibility and their related usability issues in the domain of web maps are very important, it would be a hefty endeavor to attempt to solve for them all in this post.
+There are plenty of other issues pertaining to the accessibility of web maps such as use of color alone to convey meaning, ensuring sufficient color contrast, and their compatibility with assistive technologies such as braille displays and software such as screen readers, voice control, and screen magnification. While addressing all of these accessibility and their related usability issues in the domain of web maps are very important, it would be a hefty endeavor to attempt to solve for them all in a single research project.
 
-Unfortunately it is next to impossible to make something accessible for everyone, but we can do our best to follow guidelines and standards such as WCAG to ensure what we build is more inclusive. This guiding principle is what lead us to add keyboard accessibility to web maps in the ArcGIS JS SDK.
+Unfortunately it is next to impossible to make something accessible for everyone, but we can do our best to follow guidelines and standards such as [WCAG][WCAG] to ensure what we build is accessible to a wider audience. This guiding principle is what lead us to research keyboard accessibility for web maps in the ArcGIS JS SDK.
 
 {%- set calloutContent %}
-Pssst, for an interesting take on this topic be sure to check out [Audium][Audium], an accessible interactive mapping platform _developed by and for_ folks with vision impairments and other disabilities.
+Pssst, for an interesting take on the topic of accessible web maps, be sure to check out [Audium][Audium], an accessible interactive mapping platform _developed by and for_ people with vision impairments and other disabilities.
 {%- endset %}
 
 {{ callout("FYI", calloutContent) }}
 
-## Concepts
+## Two Concepts
 
-Prior to contributing to the research, UX/UI designer and UX researcher [Klara Schmitt](https://portfolio.klaraschmitt.com) had mocked two different user interface concepts to explore in Figma, what we ended up calling the "Square" and the "Grid" for lack of better naming conventions. We were interested in A/B testing the two concepts to determine which users preferred. While we were primarily focused testing the concpets with 2D maps, we were also interested in testing them with 3D maps since the ArcGIS JS SDK supports both 2D and 3D experiences.
+Long before I contributed prototyping work, the very talented and thoughtful UX/UI designer [Klara Schmitt](https://portfolio.klaraschmitt.com) had mocked two different user interface concepts to explore in Figma. We called these concepts "Square" and "Grid" for lack of more imaginative naming conventions. Klara was interested in A/B testing the two concepts to determine which users might prefer. While we were primarily interested in testing the concpets with 2D maps, we knew it would be worthwhile to test them with 3D maps since the ArcGIS JS SDK supports both 2D and 3D experiences. Demonstrating that the Square and Grid concepts worked in both 2D and 3D would be helpful for persuading the engineering team to take on this work and productionize it.
 
-In both concepts the goal is to enable keyboard users to query features overlaid on the map, not the underlying "base map" (a basemap consists of contextual information on the map such as roads, bodies of water, buildings, political boundaries, populated places, etc). A single "feature" could be almost anything in one or more layers that have been added by the map's author, such as a point of interest or other geographic data. This includes all types of geometries common in geospatial data (e.g. points, lines, and polygons).
+In both concepts the end goal is to enable keyboard users to query features overlaid on the map, excluding querying the underlying "base map" (a base map consists of contextual information on the map such as roads, landmarks, bodies of water, buildings, political boundaries, populated places, etc). A single "feature" could be almost anything in one or more data layers that have been added by the map's author, such as a point of interest or other geographic data. This included all types of geometries that are common in geospatial data (e.g. points, lines, and polygons).
 
-It's worth mentioning that prior to this research the ArcGIS JS SDK already supported map navigation (zooming and panning) using the arrow keys and plus / minus keys when the map has keyboard focus. That meant we could narrow the prototypes interaction design to querying features on the map.
+It's worth mentioning that prior to this research the ArcGIS JS SDK already supported some keyboard interaction out of the box. This included map navigation, e.g. using the arrow keys to pan the map and the plus / minus keys to zoom in and out. The popover that displays results of queried or selected features was already keyboard navigable as well. This meant that we could focus the prototypes' interaction design on querying features on the map without having to implement related keyboard functionality.
 
-### "The Square"
+### The Square Concept
 
-The "Square" concept overlays a square shape with a semi transparent fill color in the middle of the map area. When the user performs a query by pressing the space or enter keys, any features overlapping with it are displayed in a pop over. Focus is moved to the popover after the query is performed so that the user may navigate the query results which are presented in a list along with the number of results. Selecting a list item updates the popover to show any available attribute information about that feature.
+The "Square" concept overlays a square shape with a semi transparent fill color in the middle of the map area. When the user performs a query by pressing the space or enter keys, any features overlapping with it are displayed in a popover that is displayed on top of the map. Focus is moved to the popover after the query is performed so that the user may navigate the query results which are presented in a list along with the number of results. Selecting a list item updates the popover's content to show available attribute information about that feature.
 
-The size of the square may be adjusted as well as the overlay color and transparency. We also allowed users to change the query method but this seemed to be less of a concern to most folks.
+Adjacent to the map in a sidebar we included settings for configuring the overlay. These settings would eventually be configurable in different ways in the ArcGIS JS SDK itself, but for the user testing we wanted to make them prominent so that is was more obvious to testers that they could adjust them.
 
-<!-- TODO: name the different types of geospatial query methods -->
+Settings included:
 
-### "The Grid"
+- a toggle switch for enabling and disabling the overlay
+- a color picker for changing the square overlay's fill color
+- a slider for changing the overlay's transparency (between 10% and 50%)
+- a slider for changing the overlay's size (100 to 500 pixels on a side)
+- a group of radio buttons for changing the spatial query method from intersection, contains, or envelope-intersects (defaults to intersection)
 
-The "Grid" concept involved overlaying a uniform grid on the map area and allowing users to navigate it using the arrow keys. When a query is performed by pressing the space or enter keys, any features overlapping with the active grid cell are included in a pop over. Users may change the density of the grid as well as the color of the grid lines and fill color of the active grid cell.
+Below the settings in the sidebar we included a list of keyboard shortcuts:
+
+- up, down, left, right arrow keys pan the map
+- alt + g keys toggle the square overlay on and off
+- alt + a keys toggle hiding other map user interface components
+- spacebar or enter keys preforms a query
+
+### The Grid Concept
+
+The "Grid" concept involved overlaying a uniform grid on the map area and enabling users to navigate the grid using the arrow keys (similar to a spreadsheet) in order to query the map area that overlapped with the active grid cell. One key difference from the square concept was that when a query is performed by pressing the space or enter keys, we display a popover with two options to the user for querying the map or zooming the map to active grid cell area. When querying the map, any features overlapping with the active grid cell are included in a popover that is displayed on top of the map.
+
+Similarly to the Square prototype, we included settings for configuring the overlay in a sidebar adjacent to the map. Again, these settings would eventually be configurable in different ways in the ArcGIS JS SDK itself, but for the user testing we wanted to make them prominent so that is was more obvious to testers that they could adjust them.
+
+Grid settings included:
+
+- a toggle switch for enabling and disabling the grid overlay
+- a color picker for changing the color of the grid overlay's lines
+- a slider for changing the grid line transparency (between 10% and 100%)
+- a slider for changing the grid density (3x3 up to 15x15 rows and columns)
+- a group of radio buttons for changing the spatial query method from intersection, contains, or envelope-intersects (defaults to intersection)
+- a checkbox for whether to use an [oreo focus indicator][oreo] for the active grid cell
+- a checkbox for whether to invert the oreo focus indicator's colors
+
+Below the grid settings in the sidebar we included a list of keyboard shortcuts:
+
+- up, down, left, right arrow keys change the active grid cell
+- alt + g keys toggle the grid overlay
+- alt + a keys toggle hiding other map user interface components
+- spacebar or enter keys preforms a query using the active grid cell's map area
 
 ## The Prototypes
 
-I created eight stand alone prototypes, each of which were available at distinct URLs. These prototypes included both the Grid and Square concepts, using both a local dataset of vehicle collisions and a pre configured web map hosted on ArcGIS Online, using both 2D and 3D maps.
+I developed a total of eight stand alone prototypes, each of which were available for testing by users at distinct URLs. These prototypes included both the Grid and Square concepts, using both a local dataset of vehicle collisions and a pre configured web map hosted on ArcGIS Online, and both 2D and 3D maps.
 
-List of the prototype combinations (concept, map type, dataset):
+The prototypes (concept, map type, dataset):
 
 1. Square 2D map with local dataset
 2. Square 2D map with webmap
@@ -76,17 +110,24 @@ List of the prototype combinations (concept, map type, dataset):
 7. Grid 3D map with local dataset
 8. Grid 3D map with webmap
 
-We were primarily interested in testing the concepts with 2D maps but felt testing them with 3D would be beneficial for the ArcGIS JS SDK engineering team who would be implementing the production feature. If there were any edge cases that came up with 3D it would be beneficial to know in advance.
+Again, we were primarily interested in testing the concepts with 2D maps but felt testing them with 3D would be beneficial for the ArcGIS JS SDK engineering team who would be implementing the production feature. If there were any edge cases that came up with 3D it would be beneficial to know in advance so that the ArcGIS JS SDK engineering team could address them.
+
+{%- set calloutContent %}
+One of the additional benefits of prototyping with web technology is that not only do you gain insights into issues around usability, but technical learnings that benefit the production implementation of a feature.
+{%- endset %}
+
+{{ callout("FYI", calloutContent) }}
 
 ### Screenshots
 
-Here are some screen shots of the prototypes of the Grid and Square concepts. I've included the feature query workflow for the Grid prototype only since a similar workflow was used for the Square prototype.
+Here are some screenshots of the prototypes of the Grid and Square concepts. I've included the feature query workflow for the Grid prototype only since a similar workflow was used for the Square prototype.
 
 <figure>
   {% image 'a11y-map-01.jpg', 'Screenshot of the grid web map prototype that has a sidebar containing form controls and a list of keyboard shortcuts on the left and a interactive web map on the right with a grid overlaid on top of it.' %}
   <figcaption>
+    The default grid overlay state when enabled has its center grid cell active using the oreo focus indicator.
     <details>
-      <summary>Detailed description</summary>
+      <summary>Detailed image description</summary>
       <p>
          The title of the app is "Prototype Map Grid". The sidebar contains a sub heading of "Settings" with various form controls that affect how the grid behaves when used with the map. There's a switch for turning the grid on and off, a color picker for changing the color of the grid lines, a slider for changing the grid's opacity from 0 to 100%, a slider for changing the grid's density from 3 to 15 (rows and columns), checkboxes for using an "oreo" style focus indicator and whether to invert its colors, and a group of radio buttons for changing how the grid queries data on the map spatially. The radio buttons include intersects, contains, and envelope-intersects which are all different types of geospatial operations to detect how features on a map overlap. The following sidebar section is titled "keyboard help" and lists the following keyboard shortcuts: use the arrow keys to navigating the grid, alt + g to toggle the grid on and off, alt + a to hide and show the map controls, spacebar / enter to query the map and open the popover, up & down arrow keys to navigate the popover's content, spacebar to select an item in the popover, and escape to close the popover. The map depicts a 9x9 grid overlaid over a map of New York City depicting the locations of vehicle collisions and city council district boundaries. The center most grid cell is highlighted using a oreo focus indicator, which happens to be over midtown in Manhattan. Other user interface controls on the map include zoom buttons, a layers list, search box, and home button.
       </p>
@@ -97,8 +138,9 @@ Here are some screen shots of the prototypes of the Grid and Square concepts. I'
 <figure>
   {% image 'a11y-map-02.jpg', 'Screenshot of the square web map prototype that has a sidebar containing form controls and a list of keyboard shortcuts on the left and a interactive web map on the right with a semi-transparent square on top of it.' %}
   <figcaption>
+    The default square overlay state when enabled has a semi-transparent 250x250 pixel square in the center of the map.
     <details>
-      <summary>Detailed description</summary>
+      <summary>Detailed image description</summary>
       <p>
          The title of the app is "Prototype Map Square". The sidebar contains a sub heading of "Settings" with various form controls that affect how the square behaves when used with the map. There's a switch for turning the square on and off, a color picker for changing the fill color of the square, a slider for changing the square's opacity from 0 to 100%, a slider for changing the square's size from 100 to 500 pixels on a side, and a group of radio buttons for changing how the square queries data on the map spatially. The radio buttons include intersects, contains, and envelope-intersects which are all different types of geospatial operations to detect how features on a map overlap. The following sidebar section is titled "keyboard help" and lists the following keyboard shortcuts: use the arrow keys to pan the map, alt + g to toggle the square overlay on and off, alt + a to hide and show the map controls, spacebar / enter to query the map and open the popover. The map depicts a semi-transparent square overlaid over a map of New York City depicting the locations of vehicle collisions and city council district boundaries. Central Manhattan and part of Queens are overlapping with the 200px square. Other user interface controls on the map include zoom buttons, a layers list, search box, and home button.
       </p>
@@ -108,7 +150,7 @@ Here are some screen shots of the prototypes of the Grid and Square concepts. I'
 
 <figure>
   {% image 'a11y-map-03.jpg', 'A screenshot of the map part of the grid map prototype. A small popup has the options list records, and zoom to location. The first option has keyboard focus.' %}
-  <figcaption>For the grid concept we display a popover before querying the map that gives the user the option to either query the map or zoom the map to the grid cell's extent.</figcaption>
+  <figcaption>For the grid concept we display a popover before querying the map that gives the user the option to either query the map or zoom the map to the active grid cell's geographic extent.</figcaption>
 </figure>
 
 <figure>
@@ -126,19 +168,25 @@ Here are some screen shots of the prototypes of the Grid and Square concepts. I'
   <figcaption>Selecting an individual feature from the queried feature list results displays its attributes in the popover's body. The user may page through queried results, navigate back to the queried feature list, or close the popover using the keyboard.</figcaption>
 </figure>
 
-### Technical details
+### Prototype Technical details
 
-Both the square and grid overlays were implemented by rendering a custom HTML Canvas layer in the web map's container above all other map layers. Using Svelte Kit (or was it Vite?) I created reusable Svelte components and other modular code that is shared among the prototypes to reduce the overall amount of code for each prototype. I leveraged existing functionality in the ArcGIS JS SDK's [FeatureLayer][FeatureLayer] to [query features][FeatureLayerCreateQuery] that overlapped with the geographic area of the square or active grid cell. The popover component is then programatically opened and populated after a query has successfully resolved. Keyboard focus is programatically moved to the popover when opened and then back to the map container when the popover is closed to enable browsing the query results without having to manually tab to the popover.
+Both the square and grid overlays were implemented by rendering a custom HTML Canvas layer in the web map's container above all other map layers. Using [Svelte Kit][Svelte Kit] I created reusable Svelte components and other modular code that is shared among the prototypes to reduce the overall amount of code that is required for each prototype. I leveraged existing functionality in the ArcGIS JS SDK's [FeatureLayer][FeatureLayer] to [query features][FeatureLayerCreateQuery] that overlapped with the geographic area of the square or active grid cell by first transforming the pixel coordinates to geographic coordinates. The popover component is then programatically opened and populated after a query has successfully resolved. Keyboard focus is programatically moved to the popover when opened and then back to the map container when the popover is closed to enable browsing the query results without having to manually tab to the popover.
 
-## The Final Result
+## User Testing Results
 
-The productionized version of this feature uses the Square concept with an "oreo" style outline and no fill color. The colors and size of the overlay may be customized by the developer using CSS custom properties (variables). The feature is referred to as a "focus region" and can be toggled on and off via a keyboard shortcut by the user. Based on user testing research, the Square concept was preferred over the Grid concept primarily because of its simplicity and less distracting UI. For example, navigating the Grid using the arrow keys conflicted with the existing arrow key panning for the map navigation, so when the grid was enabled the map could not be panned using the keyboard whereas the Square could.
+The [productionized version][Navigate Maps Your Way: New Keyboard Accessibility Features] of the keyboard query feature uses the Square concept. The feature is referred to as a ["focus region"][Focus Region] and can be toggled on and off via a keyboard shortcut by the user or programatically by the developer. Based on user testing research, the Square concept was preferred over the Grid concept primarily because of its simplicity and less distracting UI. For example, navigating the Grid using the arrow keys conflicts with the existing map panning using arrow keys. When the grid is enabled the map is not able to be panned using the keyboard whereas the when the Square is enabled the user may still pan the map.
 
-Allowing for panning the map with more sensitivity was another outcome of the research. Keyboard users complained that the existing map navigation (panning) using the arrow keys moved the map area too much and wanted the ability to adjust the map view more incrementally. Using a modifier key with the arrow keys allows for more granular panning of the map area which solved this issue for keyboard users.
+The focus region uses a "oreo" style outline with no fill color color. The outline colors and stroke width may be customized by the developer using CSS custom properties. The oreo focus indicator technique works rather well for maps that may contain a plethora of colors and dense information that changes as the user interacts with the map. Since either pure black or white will contrast strongly with any neighboring color, the focus region will be discernable on top of the map.
+
+Enabling support for panning the map with more sensitivity using the keyboard was another outcome of the research. Keyboard users complained that the existing keyboard map panning using the arrow keys moved the map area too much and wanted the ability to pan the map more incrementally. Using the `Alt` / `Option` modifier key with the arrow keys allows for more granular panning of the map area which solved this issue for keyboard users. Conversely using the `Shift` modifier key with the arrow keys allows for panning the map further than using the arrow keys alone.
+
+Testers expressed annoyance when they encountered the warning message in the modal dialog after performing a large query. As a result this warning message was moved to the popover's content when a Feature Service's "max record count" property is exceeded. The warning message states only the maximum number of records have been displayed in the popover and advises users to refine their query by zooming, panning, or filtering.
+
+Changing the spatial query method did not seem to be of importance for the majority of testers so this option ended up not being configurable in the production focus region feature. The focus region's query method is similar to that of a [`hitTest` method][hit test] in the ArcGIS JS SDK which uses a intersection geospatial query to find overlapping features from available layers.
 
 ## Future Thinking
 
-Both Klara and I are interested in improving the overall interactive web map user experience for assistive technology users. However, for the sake of getting an important accessibility improvement into the ArcGIS JS SDK in a timely manner, Klara and others involved in this project decided focusing solely on keyboard accessibility was a pragmatic first step. We knew that trying to solve for both keyboard users and assistive technology users would be a very large undertaking that would push back any incremental progress on accessibility we could make in the near term. My hope is that in the future we continue to improve the accessibility of web maps in the ArcGIS JS SDK to better support more users.
+Both Klara and I are interested in improving the overall interactive web map user experience for assistive technology users. However, for the sake of getting an important accessibility improvement into the ArcGIS JS SDK in a timely manner, Klara and others involved in this project decided focusing solely on keyboard accessibility was a pragmatic first step. We knew that trying to solve for both keyboard users and assistive technology users would be a very large undertaking that was likely to push back any incremental progress on accessibility we could make in the near term. Our hope is that in the near future we continue to improve the accessibility of web maps in the ArcGIS JS SDK to make them more usable and useful by a wider and diverse audience.
 
 <!-- links -->
 
@@ -147,7 +195,12 @@ Both Klara and I are interested in improving the overall interactive web map use
 [Esri]: https://www.esri.com
 [FeatureLayer]: https://developers.arcgis.com/javascript/latest/references/core/layers/FeatureLayer/#FeatureLayer
 [FeatureLayerCreateQuery]: https://developers.arcgis.com/javascript/latest/references/core/layers/FeatureLayer/#createQuery
+[Focus Region]: https://developers.arcgis.com/javascript/latest/references/core/views/MapView/#focusRegion
+[hit test]: https://developers.arcgis.com/javascript/latest/references/core/views/MapView/#hitTest
 [JS SDK]: https://developers.arcgis.com/javascript/latest/
 [LayerView]: https://developers.arcgis.com/javascript/latest/references/core/views/layers/LayerView/
+[oreo]: https://www.erikkroes.nl/blog/the-universal-focus-state/#introducing-the-oreo-focus
 [Svelte]: https://svelte.dev
+[Svelte Kit]: https://svelte.dev/docs/kit/introduction
 [Navigate Maps Your Way: New Keyboard Accessibility Features]: https://www.esri.com/arcgis-blog/products/js-api-arcgis/developers/navigate-maps-your-way-new-keyboard-accessibility-features
+[WCAG]: https://www.w3.org/WAI/standards-guidelines/wcag/
