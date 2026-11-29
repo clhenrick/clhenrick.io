@@ -82,7 +82,17 @@ We were primarily interested in testing the concepts with 2D maps but felt testi
 
 Here are some screen shots of the prototypes of the Grid and Square concepts.
 
-<!-- TODO: screenshots with alt text -->
+{% image 'a11y-map-01.jpg', 'TODO: alt text' %}
+
+{% image 'a11y-map-02.jpg', 'TODO: alt text' %}
+
+{% image 'a11y-map-03.jpg', 'TODO: alt text' %}
+
+{% image 'a11y-map-04.jpg', 'TODO: alt text' %}
+
+{% image 'a11y-map-00.jpg', 'TODO: alt text' %}
+
+{% image 'a11y-map-05.jpg', 'TODO: alt text' %}
 
 ### Technical details
 
