@@ -149,7 +149,7 @@ One of the additional benefits of prototyping with web technology is that not on
 I've included screenshots of the keyboard query workflow for the Grid prototype only since a similar workflow was used for the Square prototype.
 
 <figure>
-  {% image 'a11y-map-01b.jpg', 'A screenshot of the map part of the grid map prototype. A 9x9 grid overlay is visible above the map with the center most grid cell being the active grid cell.' %}
+  {% image 'a11y-map-01a.jpg', 'A screenshot of the map part of the grid map prototype. A 9x9 grid overlay is visible above the map with the center most grid cell being the active grid cell.' %}
   <figcaption>
     The grid prototype's map state prior to the user hitting the enter or spacebar key shows the active grid cell indicated by a black and white "oreo" focus indicator.
   </figcaption>
@@ -166,7 +166,7 @@ I've included screenshots of the keyboard query workflow for the Grid prototype 
 </figure>
 
 <figure>
-  {% image 'a11y-map-04_.jpg', 'Screenshot of the prototype "Map Grid" with a popover above the map that contains a title of "Select Feature" and sub title of "Total: 63". Keyboard focus is on the popover close button. In the body of the popover are two lists, one titled "City Council Districts" listing six different city council districts and another list titled "Vehicle Collision reports with the address of a single vehicle collision. A vertical scrollbar is visible indicating that more vehicle collision features are available to browse.' %}
+  {% image 'a11y-map-04a.jpg', 'Screenshot of the prototype "Map Grid" with a popover above the map that contains a title of "Select Feature" and sub title of "Total: 63". Keyboard focus is on the popover close button. In the body of the popover are two lists, one titled "City Council Districts" listing six different city council districts and another list titled "Vehicle Collision reports with the address of a single vehicle collision. A vertical scrollbar is visible indicating that more vehicle collision features are available to browse.' %}
   <figcaption>After querying the map a list of queried features are displayed in a popover. Keyboard focus is moved to the popover.</figcaption>
 </figure>
 
