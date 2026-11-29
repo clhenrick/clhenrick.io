@@ -80,19 +80,51 @@ We were primarily interested in testing the concepts with 2D maps but felt testi
 
 ### Screenshots
 
-Here are some screen shots of the prototypes of the Grid and Square concepts.
+Here are some screen shots of the prototypes of the Grid and Square concepts. I've included the feature query workflow for the Grid prototype only since a similar workflow was used for the Square prototype.
 
-{% image 'a11y-map-01.jpg', 'TODO: alt text' %}
+<figure>
+  {% image 'a11y-map-01.jpg', 'Screenshot of the grid web map prototype that has a sidebar containing form controls and a list of keyboard shortcuts on the left and a interactive web map on the right with a grid overlaid on top of it.' %}
+  <figcaption>
+    <details>
+      <summary>Detailed description</summary>
+      <p>
+         The title of the app is "Prototype Map Grid". The sidebar contains a sub heading of "Settings" with various form controls that affect how the grid behaves when used with the map. There's a switch for turning the grid on and off, a color picker for changing the color of the grid lines, a slider for changing the grid's opacity from 0 to 100%, a slider for changing the grid's density from 3 to 15 (rows and columns), checkboxes for using an "oreo" style focus indicator and whether to invert its colors, and a group of radio buttons for changing how the grid queries data on the map spatially. The radio buttons include intersects, contains, and envelope-intersects which are all different types of geospatial operations to detect how features on a map overlap. The following sidebar section is titled "keyboard help" and lists the following keyboard shortcuts: use the arrow keys to navigating the grid, alt + g to toggle the grid on and off, alt + a to hide and show the map controls, spacebar / enter to query the map and open the popover, up & down arrow keys to navigate the popover's content, spacebar to select an item in the popover, and escape to close the popover. The map depicts a 9x9 grid overlaid over a map of New York City depicting the locations of vehicle collisions and city council district boundaries. The center most grid cell is highlighted using a oreo focus indicator, which happens to be over midtown in Manhattan. Other user interface controls on the map include zoom buttons, a layers list, search box, and home button.
+      </p>
+    </details>
+  </figcaption>
+</figure>
 
-{% image 'a11y-map-02.jpg', 'TODO: alt text' %}
+<figure>
+  {% image 'a11y-map-02.jpg', 'Screenshot of the square web map prototype that has a sidebar containing form controls and a list of keyboard shortcuts on the left and a interactive web map on the right with a semi-transparent square on top of it.' %}
+  <figcaption>
+    <details>
+      <summary>Detailed description</summary>
+      <p>
+         The title of the app is "Prototype Map Square". The sidebar contains a sub heading of "Settings" with various form controls that affect how the square behaves when used with the map. There's a switch for turning the square on and off, a color picker for changing the fill color of the square, a slider for changing the square's opacity from 0 to 100%, a slider for changing the square's size from 100 to 500 pixels on a side, and a group of radio buttons for changing how the square queries data on the map spatially. The radio buttons include intersects, contains, and envelope-intersects which are all different types of geospatial operations to detect how features on a map overlap. The following sidebar section is titled "keyboard help" and lists the following keyboard shortcuts: use the arrow keys to pan the map, alt + g to toggle the square overlay on and off, alt + a to hide and show the map controls, spacebar / enter to query the map and open the popover. The map depicts a semi-transparent square overlaid over a map of New York City depicting the locations of vehicle collisions and city council district boundaries. Central Manhattan and part of Queens are overlapping with the 200px square. Other user interface controls on the map include zoom buttons, a layers list, search box, and home button.
+      </p>
+    </details>
+  </figcaption>
+</figure>
 
-{% image 'a11y-map-03.jpg', 'TODO: alt text' %}
+<figure>
+  {% image 'a11y-map-03.jpg', 'A screenshot of the map part of the grid map prototype. A small popup has the options list records, and zoom to location. The first option has keyboard focus.' %}
+  <figcaption>For the grid concept we display a popover before querying the map that gives the user the option to either query the map or zoom the map to the grid cell's extent.</figcaption>
+</figure>
 
-{% image 'a11y-map-04.jpg', 'TODO: alt text' %}
+<figure>
+  {% image 'a11y-map-04.jpg', 'A modal dialog with the heading Confirm List Records and body text of Warning there are 63 total features in this area. Zoom in to reduce the number of results, or proceed to view all features. There are buttons for closing the modal dialog, proceed, and exit. The modal displays over the map area with the rest of map dimmed.' %}
+  <figcaption>When a user attempts to query a map area that has over 50 features we display a warning in a modal, asking them to confirm or zoom in further to query fewer features.</figcaption>
+</figure>
 
-{% image 'a11y-map-00.jpg', 'TODO: alt text' %}
+<figure>
+  {% image 'a11y-map-04_.jpg', 'Screenshot of the prototype "Map Grid" with a popover above the map that contains a title of "Select Feature" and sub title of "Total: 63". Keyboard focus is on the popover close button. In the body of the popover are two lists, one titled "City Council Districts" listing six different city council districts and another list titled "Vehicle Collision reports with the address of a single vehicle collision. A vertical scrollbar is visible indicating that more vehicle collision features are available to browse.' %}
+  <figcaption>After querying the map a list of selected features are displayed in a popover. Keyboard focus is moved to the popover.</figcaption>
+</figure>
 
-{% image 'a11y-map-05.jpg', 'TODO: alt text' %}
+<figure>
+  {% image 'a11y-map-05.jpg', 'Screenshot of the prototype "Map Grid" with a popover above the map that displays the details for a single selected vehicle collision feature. In the body of the popover the feature\'s attribute field names and values are displayed such as "on_street_name: 2 Ave", "borough: Manhattan", "zipcode: 10028". At the top of the popover are forwards and backwards buttons for paging through the queried results list and the text "62 of 63". Keyboard focus is on a "go back" button prior to the title text "On Street Name: 2 Ave Cross Street Name: [blank]". There is also a "zoom to (feature)" button and a close button.' %}
+  <figcaption>Selecting an individual feature from the queried feature list results displays its attributes in the popover's body. The user may page through queried results, navigate back to the queried feature list, or close the popover using the keyboard.</figcaption>
+</figure>
 
 ### Technical details
 
