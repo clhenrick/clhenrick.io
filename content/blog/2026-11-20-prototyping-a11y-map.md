@@ -23,13 +23,13 @@ Last year I was fortunate enough to assist with research for keyboard accessible
 
 This post discuss the problem of keyboard accessibility in geographic maps, why it was important to solve, and how the prototypes I developed helped inform the final productionized feature that was just released in the ArcGIS JS SDK.
 
-**Desclaimer**: the concepts and intellectual property described in this post are copyrighted by and belong to Environmental Systems Research Inc (Esri). The views I've expressed in this post are my own and do not necessarily represent those of Esri.
+**Desclaimer**: the concepts and intellectual property described in this post are copyrighted by and belong to Environmental Systems Research Inc (Esri). The views I've expressed in this post are my own and do not represent those of Esri.
 
 ## Accessibility in Web Maps
 
-In my personal opinion, I believe it's fair to say that interactive, geographic web maps as we think of them today were most likely not originally designed with people with disabilities in mind. Perhaps it stems from traditional cartographic design being a primarily visual medium (although braille maps do exist) and abelism at worst or negligence at best.
+In my personal opinion, I believe it's fair to say that interactive, geographic web maps as we think of them today were most likely not originally designed with people with disabilities in mind. Perhaps it stems from traditional cartographic design being a primarily visual medium (although braille maps do exist).
 
-Generally speaking, web maps have primarily been usable only by people who have the ability to use a mouse to interact with them and who are sighted. Although it's true that web maps may have so called "alt" or descriptive text associated with them as an alternative to viewing them, I believe that is a questionable equivalent experience given the rich capabilities of most web maps. Whether the descriptive text provides an equivalent experience depends on the context of where and how the map is being used, how information dense it is, and whether it is receiving real time updates to its underlying data, to name just a few ways that web maps may not be equivalent to plain text.
+Generally speaking, web maps have been usable only by people who have the ability to use a mouse to interact with them and who are sighted. Although it's true that web maps may have descriptive text associated with them as an alternative to viewing them, I believe that is a questionable equivalent experience given the rich capabilities of most web maps and web mapping applications. Whether the descriptive text provides an equivalent experience depends on the context of where and how the map is being used, how information dense it is, and whether it is receiving real time updates to its underlying data, to name just a few ways in which a plain text description may not be equivalent.
 
 For people who are unable to use a mouse or other pointer device, interacting with web maps is most likely not possible if that is the only way one may interact with them. **By including keyboard support for interactions such as navigation and querying what is on the map, we enable the map to be accessible to a wider audience.**
 
