@@ -1,7 +1,7 @@
 ---
 title: "Prototyping keyboard accessibility for web maps"
 date: 2026-11-20
-teaser: ""
+teaser: "Exploring several concepts for enabling the querying of geographic data using the keyboard."
 tags:
   - Frontend
   - Design
@@ -175,15 +175,15 @@ I've included screenshots of the keyboard query workflow for the Grid prototype 
   <figcaption>Selecting an individual feature from the queried feature list results displays its attributes in the popover's body. The user may page through queried results, navigate back to the queried feature list, or close the popover using the keyboard.</figcaption>
 </figure>
 
-### Prototype Technical Details
+### Technical Details
 
-Both the square and grid overlays were implemented by rendering a custom HTML Canvas layer in the web map's container above all other map layers. Using [Svelte Kit][Svelte Kit] I created reusable Svelte components and other modular code that is shared among the prototypes to reduce the overall amount of code that is required for each prototype. I leveraged existing functionality in the ArcGIS JS SDK's [FeatureLayer][FeatureLayer] to [query features][FeatureLayerCreateQuery] that overlapped with the geographic area of the square or active grid cell by first transforming the pixel coordinates to geographic coordinates. The popover component is then programatically opened and populated after a query has successfully resolved. Keyboard focus is programatically moved to the popover when opened and then back to the map container when the popover is closed to enable browsing the query results without having to manually tab to the popover.
+Both the square and grid overlays were implemented by rendering a custom HTML Canvas layer in the web map's container above all other map layers. Using [Svelte Kit][Svelte Kit], [Calcite web components][Calcite], and TypeScript I created reusable Svelte components and other modular code that is shared among the eight different prototypes to reduce the overall amount of code that is required for each prototype. I leveraged existing functionality in the ArcGIS JS SDK's [FeatureLayer][FeatureLayer] to [query features][FeatureLayerCreateQuery] that overlapped with the geographic area of the square or active grid cell by first transforming the pixel coordinates to geographic coordinates. The popover component is then programatically opened and populated after a query has successfully resolved. Keyboard focus is programatically moved to the popover when opened and then back to the map container when the popover is closed to enable browsing the query results without having to manually tab to the popover.
 
 ## User Testing Results
 
-The [productionized version][Navigate Maps Your Way: New Keyboard Accessibility Features] of the keyboard query feature uses the Square concept. The feature is referred to as a ["focus region"][Focus Region] and can be toggled on and off via a keyboard shortcut by the user or programatically by the developer. Based on user testing research, the Square concept was preferred over the Grid concept primarily because of its simplicity and less distracting UI. For example, navigating the Grid using the arrow keys conflicts with the existing map panning using arrow keys. When the grid is enabled the map is not able to be panned using the keyboard whereas the when the Square is enabled the user may still pan the map.
+The [productionized version][Navigate Maps Your Way: New Keyboard Accessibility Features] of the keyboard query feature uses the Square concept. The feature is referred to as a ["focus region"][Focus Region] and can be toggled on and off via a keyboard shortcut by the user or programatically by the developer. Based on user testing research, the Square concept was preferred over the Grid concept primarily because of its simplicity compared to the Grid concept. For example, navigating the Grid using the arrow keys conflicts with the existing map panning using arrow keys. When the grid is enabled the map is not able to be panned using the keyboard whereas the when the Square is enabled the user may still pan the map.
 
-The focus region uses a "oreo" style outline with no fill color color. The outline colors and stroke width may be customized by the developer using CSS custom properties. The oreo focus indicator technique works rather well for maps that may contain a plethora of colors and dense information that changes as the user interacts with the map. Since either pure black or white will contrast strongly with any neighboring color, the focus region will be discernable on top of the map.
+The focus region uses a "oreo" style outline with no fill color color. The outline colors and stroke width may be customized by the developer using CSS custom properties. The [oreo focus indicator technique][oreo] works rather well for maps that may contain a plethora of colors and dense information that changes as the user interacts with the map. Since either pure black or white will contrast strongly with any neighboring color, the focus region will remain discernable.
 
 Enabling support for panning the map with more sensitivity using the keyboard was another outcome of the research. Keyboard users complained that the existing keyboard map panning using the arrow keys moved the map area too much and wanted the ability to pan the map more incrementally. Using the `Alt` / `Option` modifier key with the arrow keys allows for more granular panning of the map area which solved this issue for keyboard users. Conversely using the `Shift` modifier key with the arrow keys allows for panning the map further than using the arrow keys alone.
 
@@ -193,12 +193,13 @@ Changing the spatial query method did not seem to be of importance for the major
 
 ## Future Thinking
 
-Both Klara and I are interested in improving the overall interactive web map user experience for assistive technology users. However, for the sake of getting an important accessibility improvement into the ArcGIS JS SDK in a timely manner, Klara and others involved in this project decided focusing solely on keyboard accessibility was a pragmatic first step. We knew that trying to solve for both keyboard users and assistive technology users would be a very large undertaking that was likely to push back any incremental progress on accessibility we could make in the near term. Our hope is that in the near future we continue to improve the accessibility of web maps in the ArcGIS JS SDK to make them more usable and useful by a wider and diverse audience.
+Klara and I are interested in improving the overall interactive web map user experience for assistive technology users. However, for the sake of getting an important accessibility improvement into the ArcGIS JS SDK in a timely manner, Klara and others involved in this project decided focusing solely on keyboard accessibility was a pragmatic first step. We knew that trying to solve for both keyboard users and assistive technology users would be a very large undertaking that was likely to push back any incremental progress on accessibility we could make in the near term. Our hope is that in the near future we continue to improve the accessibility of web maps in the ArcGIS JS SDK to make them more usable and useful by a wider and diverse audience.
 
 <!-- links -->
 
 [5.2 release post]: https://www.esri.com/arcgis-blog/products/js-api-arcgis/announcements/arcgis-maps-sdk-for-javascript-whats-new-in-5-2
 [Audium]: https://www.audiom.net
+[Calcite]: https://developers.arcgis.com/calcite-design-system/components/
 [Esri]: https://www.esri.com
 [FeatureLayer]: https://developers.arcgis.com/javascript/latest/references/core/layers/FeatureLayer/#FeatureLayer
 [FeatureLayerCreateQuery]: https://developers.arcgis.com/javascript/latest/references/core/layers/FeatureLayer/#createQuery
