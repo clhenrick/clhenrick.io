@@ -1,6 +1,6 @@
 ---
 title: "Prototyping keyboard accessibility for web maps"
-date: 2026-11-20
+date: 2026-11-30
 teaser: "Exploring several concepts for enabling the querying of geographic data using the keyboard."
 tags:
   - Frontend
