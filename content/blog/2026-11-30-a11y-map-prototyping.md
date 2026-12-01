@@ -5,7 +5,7 @@ teaser: "Exploring several concepts for enabling the querying of geographic data
 tags:
   - Frontend
   - Design
-  - Maps
+  - Web Mapping
   - Prototyping
   - A11Y
 ---

@@ -30,6 +30,7 @@ article.kofi p:first-of-type {
 }
 
 article.kofi .kofi-emoji {
+  font-style: normal;
   font-size: 2rem;
   vertical-align: middle;
   line-height: 1;
