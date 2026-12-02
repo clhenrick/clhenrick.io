@@ -8,6 +8,10 @@ nav.a11y-webring-club {
     margin-block-end: 0;
   }
 
+  h2 {
+    font-size: var(--text-size-h4);
+  }
+
   ul {
     display: flex;
     flex-flow: row wrap;
@@ -23,7 +27,15 @@ nav.a11y-webring-club {
     list-style: none;
   }
 
-  a[href] {
+  li::before {
+    content: "✦" / "";
+    font-size: 0.75rem;
+    color: var(--color-accent);
+    padding-inline-end: var(--spacing-xxs);
+  }
+
+  li a[href] {
+    text-decoration: none;
     border: none;
     font-size: 1.15rem;
     vertical-align: middle;
