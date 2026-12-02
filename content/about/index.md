@@ -24,3 +24,5 @@ Chris is an alum of Parsons School of Design, The New School in New York City wh
 When not at work Chris enjoys bicycling, hiking, swimming, and playing the drum set in jazz combos. Outside of his day to day work, he has assisted with organizing and facilitating [Maptime](https://maptime.io/), a community of professionals dedicated to creating a safe and welcoming space to educate non-experts about GIS, cartography, and interactive web mapping, free of charge.
 
 View Chris's [Curriculum Vitae](/about/cv/) and past [talks and workshops](/about/talks/) he has given. You may also read the [accessibility statement](/about/accessibility/) for this website.
+
+{% include "components/webringA11y.njk" %}
