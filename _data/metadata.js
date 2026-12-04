@@ -63,6 +63,7 @@ export default {
   socialHandles: new Map([
     ["Github", "@clhenrick"],
     ["Mastodon", "@clhenrick@indieweb.social"],
+    ["Bluesky", "clhenrick.bsky.social"],
     ["Observable", "@clhenrick"],
     ["LinkedIn", "@chrishenrick"],
     ["Ko-Fi", "@chrislhenrick"],
@@ -72,6 +73,7 @@ export default {
   socialLinks: new Map([
     ["GitHub", "https://github.com/clhenrick"],
     ["Mastodon", "https://indieweb.social/@clhenrick"],
+    ["Bluesky", "https://bsky.app/profile/clhenrick.bsky.social"],
     ["Observable", "https://observablehq.com/@clhenrick"],
     ["LinkedIn", "https://www.linkedin.com/in/chrishenrick/"],
     ["Ko-Fi", "https://ko-fi.com/chrislhenrick"],
